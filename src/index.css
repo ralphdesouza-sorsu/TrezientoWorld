@@ -1,0 +1,33 @@
+@import "tailwindcss";
+@theme {
+  --color-paper: #f4f1df; --color-ink: #173a2e; --color-mute: #47604f;
+  --color-line: #c9d1ae; --color-accent: #a63d55;
+  --font-sans: Figtree, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+body { @apply bg-paper text-ink font-sans leading-relaxed; }
+h1, h2, h3 { @apply font-display font-bold tracking-tight leading-tight; }
+h1, h2 { font-family: Fraunces, Georgia, serif; font-weight: 600; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.btn { @apply inline-flex items-center gap-2 rounded-md border border-ink px-5 py-2.5 font-semibold cursor-pointer; }
+.btn-solid { @apply bg-ink text-white; }
+.field { @apply mt-1 w-full rounded-md border border-line bg-white px-3 py-2; }
+dialog { margin: auto; }
+dialog::backdrop { background: rgb(10 12 16 / .85); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.ruler { background: repeating-linear-gradient(90deg, var(--color-mute) 0 1px, transparent 1px 16px); opacity: .25; }
+.playhead { left: 0; animation: scrub 16s linear infinite; }
+@keyframes scrub { to { left: 100%; } }
+@media (prefers-reduced-motion: reduce) { .playhead { animation: none; left: 65%; } }
+
+body { background-image: radial-gradient(rgb(23 58 46 / .08) 1px, transparent 1.5px); background-size: 14px 14px; }
+main { position: relative; }
+@media (min-width: 1280px) {
+  main::before, main::after { content: ""; position: absolute; top: 0; bottom: 0; width: 60px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2760%27%20height%3D%27240%27%3E%3Cpath%20d%3D%27M30%200C55%2060%205%20180%2030%20240%27%20fill%3D%27none%27%20stroke%3D%27%2347734f%27%20stroke-width%3D%272%27/%3E%3Cellipse%20cx%3D%2748%27%20cy%3D%2740%27%20rx%3D%2712%27%20ry%3D%275%27%20fill%3D%27%2347734f%27%20transform%3D%27rotate%28-35%2048%2040%29%27/%3E%3Cellipse%20cx%3D%2727%27%20cy%3D%2785%27%20rx%3D%2712%27%20ry%3D%275%27%20fill%3D%27%237d9b45%27%20transform%3D%27rotate%2835%2027%2085%29%27/%3E%3Cellipse%20cx%3D%2731%27%20cy%3D%27130%27%20rx%3D%2712%27%20ry%3D%275%27%20fill%3D%27%232f7474%27%20transform%3D%27rotate%28-30%2031%20130%29%27/%3E%3Cellipse%20cx%3D%279%27%20cy%3D%27185%27%20rx%3D%2712%27%20ry%3D%275%27%20fill%3D%27%2347734f%27%20transform%3D%27rotate%2830%209%20185%29%27/%3E%3Ccircle%20cx%3D%2744%27%20cy%3D%27110%27%20r%3D%276%27%20fill%3D%27%23d9798b%27/%3E%3Ccircle%20cx%3D%2718%27%20cy%3D%27220%27%20r%3D%275%27%20fill%3D%27%23e3a532%27/%3E%3C/svg%3E") repeat-y; pointer-events: none; }
+  main::before { left: 0; } main::after { right: 0; transform: scaleX(-1); }
+}
+#home { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201200%20160%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2090Q200%2010%20420%2080T850%2070T1200%2060V160H0Z%27%20fill%3D%27%23a9bd7c%27/%3E%3Cpath%20d%3D%27M0%20120Q260%2060%20560%20115T1200%20100V160H0Z%27%20fill%3D%27%235f8a5b%27/%3E%3Cpath%20d%3D%27M0%20138q75-16%20150%200t150%200t150%200t150%200t150%200t150%200t150%200t150%200V160H0Z%27%20fill%3D%27%232f7474%27/%3E%3C/svg%3E") bottom / 100% 9rem no-repeat; }
+#about, #projects, #tools { background: #e4e9cc; }
+#works, #skills { background: #f6e6cf; }
+h2::after { content: ""; display: block; width: 9rem; height: .75rem; margin-top: .5rem; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2736%27%20height%3D%2712%27%3E%3Cpath%20d%3D%27M0%206Q9%200%2018%206T36%206%27%20fill%3D%27none%27%20stroke%3D%27%23e3a532%27%20stroke-width%3D%273%27/%3E%3C/svg%3E") repeat-x; }
